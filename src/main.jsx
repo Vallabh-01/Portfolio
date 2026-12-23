@@ -4,6 +4,7 @@ import { LazyMotion, domAnimation, MotionConfig } from 'framer-motion'
 import './styles/base.css'
 import App from './App'
 import { SpeedInsights } from "@vercel/speed-insights/react"
+import { Analytics } from "@vercel/analytics/react"
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

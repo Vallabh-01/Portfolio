@@ -8,6 +8,7 @@ import { Button, EmailActions, Reveal, Socials } from './components/UI'
 import Details from './components/Details'
 import { isConfigured, links } from './profile'
 import s from './App.module.css'
+import { Analytics } from "@vercel/analytics/react"
 
 function Section({ id, title, children }) {
   return (
