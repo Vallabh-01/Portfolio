@@ -11,6 +11,8 @@ createRoot(document.getElementById('root')).render(
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">
         <App />
+        <SpeedInsights />
+        <Analytics />
       </MotionConfig>
     </LazyMotion>
   </StrictMode>,
