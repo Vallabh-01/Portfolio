@@ -2,7 +2,7 @@
 export const links = {
   github: "https://github.com/Vallabh-01",
   linkedin: "https://www.linkedin.com/in/vallabh-pandav",
-  resume: "public/Vallabh_Pandav_Resume.pdf",
+  resume: "https://drive.google.com/file/d/1mp0r2NECbQ42LLkBf6YjOIXO3MCdKwmm/view?usp=sharing",
   email: "vallabh.pandav@outlook.com",
 };
 
