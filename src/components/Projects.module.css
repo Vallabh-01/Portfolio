@@ -1,0 +1,80 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.project {
+  position: relative;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  transition: var(--hover);
+}
+.cover {
+  position: relative;
+  aspect-ratio: 2.42;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  padding: 0 6.4%;
+  container-type: inline-size;
+}
+.cover img, .cover::before {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: transform .55s var(--ease);
+}
+.cover::before {
+  content: '';
+  background: linear-gradient(90deg, rgba(2,6,10,.52), rgba(2,6,10,.08) 60%, transparent);
+  z-index: -1;
+}
+.cover :is(h2, h3) {
+  font-size: clamp(1.35rem, 7cqi, 2.45rem);
+  font-weight: 720;
+  line-height: 1.08;
+  color: white;
+  letter-spacing: -.04em;
+}
+.cover svg { width: 1.04em; height: 1.04em; margin-bottom: .46em; }
+.details {
+  flex: 1;
+  padding: clamp(1.3rem, 2.2vw, 1.85rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.28rem;
+  color: var(--secondary);
+}
+.details p { line-height: 1.7; letter-spacing: -.01em; }
+.details button {
+  margin-top: auto;
+  padding-top: .2rem;
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  font-size: .95rem;
+  letter-spacing: -.015em;
+  font-weight: 570;
+  color: var(--text);
+}
+.details button::after { content: ''; position: absolute; inset: 0; }
+.details button svg { transition: var(--hover); }
+.project:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (hover:hover) {
+  .project:hover { transform: translateY(-4px); }
+  .project:hover img { transform: scale(1.04); }
+  .project:hover button svg { transform: rotate(90deg); }
+}
+@media (max-width: 740px) {
+  .grid { grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
+  .cover { aspect-ratio: 2.1; }
+}

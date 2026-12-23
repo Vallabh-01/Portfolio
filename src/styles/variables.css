@@ -1,0 +1,25 @@
+:root {
+  color-scheme: dark;
+  --background: #09090b;
+  --surface: #121217;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text: #f8fafc;
+  --secondary: #c2cad6;
+  --muted: #94a3b8;
+  --accent: #06b6d4;
+  --ink: #031217;
+  --display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --body: 'Inter', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --width: 1184px;
+  --gutter: clamp(1.25rem, 6.4vw, 6rem);
+  --nav-height: 4.75rem;
+  --radius: 1.125rem;
+  --gap: clamp(1rem, 2vw, 1.6rem);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --hover: transform 320ms var(--ease), opacity 240ms ease;
+}
+@media (max-width: 800px) {
+  :root { --nav-height: 4rem; }
+}

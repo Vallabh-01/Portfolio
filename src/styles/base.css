@@ -1,0 +1,55 @@
+@import './variables.css';
+
+/* The Latin variable subsets of all three Google Fonts ship with the site. */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+}
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  scroll-padding-top: calc(var(--nav-height) + 1rem);
+  scroll-behavior: smooth;
+  background: var(--background);
+}
+body {
+  margin: 0;
+  font: 400 1rem / 1.65 var(--body);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+::selection { color: var(--ink); background: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+h1, h2, h3, h4, p, ul, figure { margin: 0; }
+h1, h2, h3, h4 { font-family: var(--display); line-height: 1.2; letter-spacing: -0.029em; word-spacing: .018em; }
+h2 { font-weight: 700; font-size: clamp(1.875rem, 2.8vw, 2.45rem); letter-spacing: -0.044em; }
+h3 { font-size: clamp(1.2rem, 1.65vw, 1.45rem); }
+ul { padding: 0; list-style: none; }
+img, svg { display: block; flex-shrink: 0; }
+img { max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+button { color: inherit; cursor: pointer; border: none; background: none; font: inherit; padding: 0; }
+button, a { touch-action: manipulation; }
+body:has(dialog[open]) { overflow: hidden; }
+html:has(dialog[open]) { scrollbar-gutter: stable; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}

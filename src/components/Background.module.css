@@ -1,0 +1,66 @@
+.experience, .skills, .about { display: grid; gap: var(--gap); }
+.experience { grid-template-columns: 5fr 7fr; }
+.experience p, .production li, .about p, .skills p {
+  color: var(--secondary);
+  line-height: 1.7;
+  letter-spacing: -.01em;
+}
+.position { display: flex; align-items: flex-start; gap: 1.15rem; }
+.icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 3.4rem;
+  aspect-ratio: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: .85rem;
+}
+.position p, .about p, .skills p { margin-top: .7rem; }
+.date { display: block; margin-top: .7rem; font: 460 .84rem/1.6 var(--mono); color: var(--muted); }
+.production ul { margin-top: 1rem; padding-left: 1rem; list-style: disc; }
+.production li { padding-left: .4rem; margin-top: .65rem; }
+.production li::marker { color: var(--muted); font-size: .84rem; }
+.skills { grid-template-columns: repeat(12, minmax(0,1fr)); }
+.frontend, .sql { grid-column: span 7; }
+.apis, .workflow { grid-column: span 5; }
+.skills article { display: flex; flex-direction: column; align-items: flex-start; }
+.skills svg, .about svg { color: var(--secondary); }
+.skills h3, .story h3 { margin-top: 1.35rem; }
+.skills p { max-width: 34rem; }
+.skills ul { margin-top: auto; padding-top: 1.5rem; }
+.skills code {
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding: .55rem .83rem;
+  border-radius: .5rem;
+  font: .825rem/1.7 var(--mono);
+  background: rgba(0,0,0,.24);
+  border-left: 2px solid var(--border-strong);
+  overflow-wrap: anywhere;
+  color: var(--secondary);
+}
+.skills code span { color: var(--text); font-weight: 650; }
+.about { grid-template-columns: 1.13fr 1fr; }
+.story { grid-row: span 2; }
+.story p { font-size: 1.055rem; margin-top: 1.14rem; }
+.education, .location { display: flex; align-items: flex-start; gap: 1.25rem; }
+.education h3, .location h3, .roles h3 { font-size: 1.2rem; }
+.roles { display: flex; align-items: center; gap: 1.55rem; grid-column: 1 / -1; }
+.roles h3 { flex-shrink: 0; }
+@media (max-width: 960px) {
+  .experience { grid-template-columns: 1fr; gap: 2.25rem; }
+  .skills article { grid-column: span 6; }
+  .about { grid-template-columns: 1fr 1fr; }
+  .story { grid-column: 1 / -1; }
+  .education, .location, .roles { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 740px) {
+  .skills, .about { grid-template-columns: minmax(0,1fr); }
+  .skills article { grid-column: auto; }
+  .position { gap: 1rem; }
+  .icon { width: 2.7rem; }
+  .icon svg { width: 23px; }
+  .roles { gap: 1rem; }
+  .story p { font-size: 1rem; }
+}

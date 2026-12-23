@@ -1,0 +1,39 @@
+.skip {
+  position: fixed;
+  z-index: 20;
+  top: 1rem;
+  left: -100vw;
+  padding: .65rem 1rem;
+  background: var(--surface);
+}
+.skip:focus { left: 1rem; }
+.section, .footer {
+  width: min(var(--width), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+.section { padding-bottom: clamp(4.2rem, 7vw, 6.2rem); }
+.section[id='projects'] { padding-top: 1.35rem; }
+.heading { display: flex; gap: 1.8rem; align-items: center; margin-bottom: clamp(1.6rem, 2.5vw, 2.25rem); }
+.heading::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.contact {
+  text-align: center;
+  padding: clamp(4rem, 7.5vw, 7rem) var(--gutter);
+  border-block: 1px solid var(--border);
+  background: radial-gradient(ellipse 63% 118% at 50% 100%, rgba(6,182,212,.1), transparent);
+}
+.contact h2 { font-size: clamp(2.05rem, 4.5vw, 4rem); }
+.contact p { color: var(--secondary); max-width: 32rem; margin: 1.3rem auto 1.85rem; text-wrap: pretty; }
+.reach, .footer, .footer a { display: flex; align-items: center; gap: .65rem; }
+.reach { justify-content: center; flex-wrap: wrap; }
+.footer { padding-block: 1.75rem; gap: 1.2rem; color: var(--muted); }
+.footer a:last-child { margin-left: auto; font-size: .92rem; color: var(--secondary); min-height: 44px; }
+.footer small { font-size: .85rem; }
+@media (max-width: 540px) {
+  .heading { gap: 1rem; }
+  .footer { gap: .35rem; padding-block: 1rem; }
+  .footer a:first-child { display: none; }
+  .footer a:last-child, .footer small { font-size: .8125rem; }
+  .contact { padding-inline: 1rem; }
+  .reach > div:last-child { display: flex; padding: 0; margin: 0; }
+  .reach > div:last-child::before { display: none; }
+}
